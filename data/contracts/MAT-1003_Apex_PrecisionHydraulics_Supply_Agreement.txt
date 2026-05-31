@@ -1,0 +1,27 @@
+EXHIBIT 10.3 - HIGH-VALUE PARTS PURCHASE & COMPLIANCE DEED
+
+This COMPLIANCE DEED AND INDUSTRIAL SUPPLY CONTRACT (the "Contract") is made this 5th day of February, 2023, by and between APEX INDUSTRIAL PARTS INC. ("Apex") and PRECISION HYDRAULICS CORP., an Ohio corporation located at 89 Pressure Way, Cleveland, Ohio ("Precision").
+
+RECITALS
+Precision designs and constructs heavy hydraulic equipment and mechanical actuators. Apex desires to source custom actuator components to incorporate into industrial machinery.
+
+SECTION 1. CRITICAL DESIGNATIONS
+The parts governed under this Deed are custom high-pressure components:
+- SAP Material Code: MAT-1003
+- Description: Hydraulic Actuator HA-20
+
+SECTION 2. DELIVERY TERMS & LEAD TIME SLA
+2.1 Precision Engineering Lead Time. Due to high-precision calibration and custom pressure-testing protocols required for each actuator, the agreed Lead Time is twenty (20) calendar days from receipt of Apex's Purchase Order.
+2.2 Supply Penalties. Delivery delays in high-value components stall complete production assemblies. In the event of a delivery delay exceeding twenty (20) days:
+- Precision shall apply a flat penalty of $500.00 USD per day for the first five (5) days of delay.
+- From the 6th day of delay onwards, a penalty of 3.0% of the Purchase Order value per day shall accumulate, up to a maximum of twenty-five percent (25.0%) of the total Purchase Order value.
+
+SECTION 3. INVESTMENT & PRICING STRUCTURING
+3.1 High-Value Unit Cost. The standard Unit Price for MAT-1003 is set at $450.00 USD per unit.
+3.2 Corporate Procurement Tiers:
+- Volume 1 to 9 units per PO: $450.00 USD per unit.
+- Volume 10 to 29 units per PO: $405.00 USD per unit (10.0% corporate discount).
+- Volume 30 units and above per PO: $360.00 USD per unit (20.0% corporate discount).
+
+SECTION 4. QUALITY AUDITING & REJECTION
+Each Hydraulic Actuator HA-20 must undergo a certified hydrostatic pressure test (minimum 350 bar) at Precision's facility before shipping. A copy of the test certificate must accompany the invoice. Apex reserves the right to reject any unit failing inspection within fifteen (15) business days, upon which Precision must expedite a replacement within seven (7) calendar days.

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAP S/4HANA Intelligent Procurement Control Room 🚀</title>
+    <!-- Premium Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Dashboard Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <span class="pulse-ring"></span>
+                <h1>SAP S/4HANA <span class="accent-text">Intelligent Procurement</span></h1>
+            </div>
+            <div class="status-indicator">
+                <span class="status-dot online"></span>
+                <span class="status-label">ERP Gateway Online</span>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Workspace -->
+        <main class="app-body">
+            <!-- Sidebar / Control Panel -->
+            <section class="control-panel">
+                <div class="card glass-card">
+                    <h3>Select SAP Material Code</h3>
+                    <p class="section-desc">Select an active Material Master record to run the deep time-series analysis and agent audit loop.</p>
+                    <div class="material-selector">
+                        <button class="mat-btn active" data-mat="MAT-1001">
+                            <span class="mat-code">MAT-1001</span>
+                            <span class="mat-name">Steel Bearing AX-10</span>
+                        </button>
+                        <button class="mat-btn" data-mat="MAT-1002">
+                            <span class="mat-code">MAT-1002</span>
+                            <span class="mat-name">Copper Coil CC-40</span>
+                        </button>
+                        <button class="mat-btn" data-mat="MAT-1003">
+                            <span class="mat-code">MAT-1003</span>
+                            <span class="mat-name">Hydraulic Actuator HA-20</span>
+                        </button>
+                    </div>
+                    <button id="run-pipeline-btn" class="glow-btn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                        Run Orchestrator Loop
+                    </button>
+                </div>
+
+                <!-- KPI Status Cards -->
+                <div class="card glass-card inventory-card">
+                    <h3>Inventory Status</h3>
+                    <div class="kpi-grid">
+                        <div class="kpi-box">
+                            <span class="kpi-label">Current Stock</span>
+                            <span id="current-stock-val" class="kpi-val text-warning">--</span>
+                        </div>
+                        <div class="kpi-box">
+                            <span class="kpi-label">Safety Limit</span>
+                            <span id="safety-stock-val" class="kpi-val">--</span>
+                        </div>
+                    </div>
+                    <div id="stock-progress-container" class="progress-bar-container">
+                        <div id="stock-progress-bar" class="progress-bar warning"></div>
+                    </div>
+                    <p id="kpi-status-text" class="card-footer-text">Analyzing database...</p>
+                </div>
+            </section>
+
+            <!-- Grid Layout Content -->
+            <section class="dashboard-grid">
+                <!-- Forecast Chart Card -->
+                <div class="card glass-card span-col-2">
+                    <div class="card-header-actions">
+                        <h3>Deep Quantile Demand Forecast (Next 30 Days)</h3>
+                        <span class="badge badge-primary">PyTorch LSTM + Attention</span>
+                    </div>
+                    <p class="section-desc">Displays historical demand and future 30-day confidence bands. safety stock is calculated using the P90 (high demand) boundary.</p>
+                    <div class="chart-container">
+                        <canvas id="forecastChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Live Agent Monologue Console -->
+                <div class="card glass-card terminal-card">
+                    <div class="card-header-actions">
+                        <h3>Multi-Agent Console Stream</h3>
+                        <span class="badge badge-secondary">LangGraph State Pattern</span>
+                    </div>
+                    <p class="section-desc">Live thinking logs of Alerting, Sourcing, Planner, and Integrator agents executing standard operating rules.</p>
+                    <div class="terminal-body" id="agent-terminal">
+                        <div class="terminal-line system-line">[System] Console online. Select a material and trigger the orchestrator.</div>
+                    </div>
+                </div>
+
+                <!-- Legal Contract RAG Audit -->
+                <div class="card glass-card span-col-2">
+                    <div class="card-header-actions">
+                        <h3>Legal SLA Contract RAG Audit</h3>
+                        <span class="badge badge-info">CUAD Dataset Semantic Search</span>
+                    </div>
+                    <p class="section-desc font-jetbrains">Retrieves clauses from the authentic SEC legal contract and extracts structured business parameters.</p>
+                    <div class="split-pane">
+                        <div class="pane-left">
+                            <h4>Retrieved Contract Clauses (Semantic Match)</h4>
+                            <div id="rag-raw-text" class="raw-clause-box font-jetbrains">
+                                No active query. Trigger the orchestrator loop to scan SEC filings.
+                            </div>
+                        </div>
+                        <div class="pane-right">
+                            <h4>Extracted Structured SLA Data</h4>
+                            <div class="sla-parameters">
+                                <div class="sla-item"><span>Supplier:</span> <strong id="sla-supplier">--</strong></div>
+                                <div class="sla-item"><span>Vendor Code:</span> <strong id="sla-vendor-code">--</strong></div>
+                                <div class="sla-item"><span>Lead Time Days:</span> <strong id="sla-lead-time" class="text-info">--</strong></div>
+                                <div class="sla-item"><span>Baseline Price:</span> <strong id="sla-base-price">--</strong></div>
+                                <div class="sla-item"><span>Delay Penalty:</span> <strong id="sla-delay-penalty" class="text-danger">--</strong></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Optimized Reorder Action -->
+                <div class="card glass-card action-card">
+                    <div class="card-header-actions">
+                        <h3>Reorder Optimization & SAP ERP Post</h3>
+                        <span class="badge badge-success">Decision Planner</span>
+                    </div>
+                    <p class="section-desc">Audits bulk price discounts to suggest cost-minimizing order increases, then structures the S/4HANA OData payload.</p>
+                    <div id="action-empty-state" class="empty-state">
+                        Run the orchestrator pipeline to generate an optimized purchasing requisition.
+                    </div>
+                    <div id="action-content" class="hidden">
+                        <div class="reorder-proposal">
+                            <div class="reorder-metric">
+                                <span class="metric-lbl">Recommended Quantity</span>
+                                <span id="reorder-qty" class="metric-qty">--</span>
+                            </div>
+                            <div class="reorder-details">
+                                <div class="detail-row"><span>Unit Price:</span> <strong id="reorder-unit-price">--</strong></div>
+                                <div class="detail-row"><span>Total Net Value:</span> <strong id="reorder-total-val" class="text-success">--</strong></div>
+                                <div class="detail-row"><span>Volume Pricing:</span> <strong id="reorder-pricing-type">--</strong></div>
+                            </div>
+                        </div>
+                        
+                        <div class="sap-payload-viewer">
+                            <h4>SAP OData Body (Draft JSON)</h4>
+                            <pre class="font-jetbrains" id="sap-payload-code">{}</pre>
+                        </div>
+                        
+                        <button id="post-sap-btn" class="glow-btn btn-success">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                            Approve & Post to SAP ERP
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SAP ERP Active Ledger Logs -->
+                <div class="card glass-card span-col-3">
+                    <h3>SAP S/4HANA Sourcing & Purchase Order Ledger</h3>
+                    <p class="section-desc">Active Purchase Orders stored in S/4HANA ERP tables. Entries display sequence-based numbers, net totals, and active material types.</p>
+                    <div class="table-wrapper">
+                        <table class="sap-table" id="sap-po-table">
+                            <thead>
+                                <tr>
+                                    <th>PO Number</th>
+                                    <th>Supplier</th>
+                                    <th>Material Code</th>
+                                    <th>Order Date</th>
+                                    <th>Quantity</th>
+                                    <th>Unit Price</th>
+                                    <th>Net Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="8" class="text-center">Querying S/4HANA API...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <!-- App Script -->
+    <script src="/static/app.js"></script>
+</body>
+</html>

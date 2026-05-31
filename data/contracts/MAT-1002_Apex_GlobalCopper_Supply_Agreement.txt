@@ -1,0 +1,25 @@
+EXHIBIT 10.15 - EXCLUSIVE SUPPLY & MATERIAL PURCHASE CONTRACT
+
+This EXCLUSIVE SUPPLY & MATERIAL PURCHASE CONTRACT (the "Agreement") is executed on November 10, 2022, by and between APEX INDUSTRIAL PARTS INC., a Delaware corporation ("Apex"), and GLOBAL COPPER & ALLOYS LLC, a Texas limited liability company with its primary facility at 500 Refining Road, Houston, Texas ("Global Copper").
+
+SECTION 1. SCOPE OF SUPPLY
+Global Copper shall serve as a primary supplier for industrial conductive materials.
+- SAP Material Code: MAT-1002
+- Product Designation: Copper Coil CC-40
+
+SECTION 2. SUPPLY RULES & CAPACITY
+2.1 Production Lead Time. The agreed delivery lead time for MAT-1002 is twelve (12) calendar days from formal Purchase Order receipt.
+2.2 Delivery Protocol. Shipments shall be delivered DDP (Incoterms 2020) at Apex's assembly plant in Detroit, Michigan.
+2.3 Maximum Single Order Capacity. To preserve refining schedules, the maximum quantity per individual Purchase Order is capped at five hundred (500) units. Orders exceeding 500 units require a written variance approved by Global Copper forty-five (45) days in advance.
+
+SECTION 3. CONTRACT PRICE SCHEDULE
+3.1 Base Price. The contract price for the material is agreed to be $85.00 USD per unit.
+3.2 Bulk Purchase Price Adjustments:
+- Orders of 1 to 149 units per PO: $85.00 USD per unit.
+- Orders of 150 to 390 units per PO: $80.75 USD per unit (5.0% discount).
+- Orders of 391 units to 500 units per PO: $76.50 USD per unit (10.0% discount).
+
+SECTION 4. REPERCUSSIONS FOR LATE DELIVERY
+If Global Copper fails to deliver conforming Copper Coils within twelve (12) calendar days of the scheduled delivery date, Apex may, at its option:
+(a) Cancel the delayed Order or portion thereof without any cancellation charge; or
+(b) Assess a penalty of one and a half percent (1.5%) of the total order value per calendar day of delay, starting on the 13th day, capped at an absolute maximum of twelve percent (12.0%).

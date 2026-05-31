@@ -1,0 +1,29 @@
+EXHIBIT 10.42 - MASTER PROCUREMENT & SUPPLY AGREEMENT
+
+This MASTER PROCUREMENT & SUPPLY AGREEMENT (the "Agreement") is entered into as of January 15, 2023, by and between APEX INDUSTRIAL PARTS INC., a Delaware corporation with its principal place of business at 100 Industrial Parkway, Chicago, Illinois ("Buyer" or "Apex"), and CONTINENTAL METALWERKS GmbH, a German corporation with its registered office at 14 Rheinstrasse, Dusseldorf, Germany ("Supplier").
+
+RECITALS
+WHEREAS, Supplier specializes in the manufacture and supply of high-grade industrial bearings and mechanical elements; and
+WHEREAS, Buyer wishes to purchase, and Supplier wishes to sell, certain components defined as industrial steel bearings from time to time under designated Purchase Orders.
+
+NOW, THEREFORE, the parties agree as follows:
+
+SECTION 1. MATERIAL DESCRIPTION & CODES
+The products governed under this Agreement are defined in the SAP Material Master registry as:
+- Material Code: MAT-1001
+- Description: Steel Bearing AX-10
+
+SECTION 2. LEAD TIME & DELIVERY SLA
+2.1 Baseline Lead Time. Supplier shall deliver the Products within a baseline Lead Time of seven (7) business days from the date of receipt of a valid Purchase Order from Buyer.
+2.2 Expedited Delivery. At Buyer's written request, Supplier shall use reasonable commercial efforts to expedite delivery to three (3) business days, subject to an expedite surcharge of fifteen percent (15%) of the applicable Unit Price.
+2.3 Delay Penalties. Time is of the essence in the delivery of industrial parts. If Supplier fails to deliver the Products within seven (7) business days, Supplier shall pay Buyer liquidated damages of two percent (2.0%) of the total Purchase Order value for each business day of delay, up to an aggregate maximum of fourteen percent (14.0%) of the value of the delayed goods.
+
+SECTION 3. PRICING & VOLUME DISCOUNT TIERS
+3.1 Base Unit Price. The baseline Unit Price for MAT-1001 (Steel Bearing AX-10) is set at $25.00 USD per unit.
+3.2 Volume Discount Tiers. The parties agree to the following volume-based unit pricing tiers, to be applied automatically upon invoice posting:
+- Tier A: Purchases of 1 to 99 units per single Purchase Order: $25.00 USD per unit (No discount).
+- Tier B: Purchases of 100 to 249 units per single Purchase Order: $22.50 USD per unit (10.0% volume discount).
+- Tier C: Purchases of 250 units and above per single Purchase Order: $20.00 USD per unit (20.0% volume discount).
+
+SECTION 4. QUALITY GUARANTEES & WARRANTIES
+Supplier warrants that the Products delivered hereunder shall be free from defects in materials and workmanship for a period of twenty-four (24) months from the date of delivery. Non-conforming goods must be reported within ten (10) business days, upon which Supplier shall ship replacements within three (3) business days at Supplier's sole cost.
