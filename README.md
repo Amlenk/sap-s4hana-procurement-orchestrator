@@ -12,25 +12,25 @@ The application implements a decoupled, event-driven four-layer enterprise archi
 
 ```mermaid
 graph TD
-    subgraph 1. Data & Forecasting Layer (PyTorch)
+    subgraph "1. Data & Forecasting Layer (PyTorch)"
         A[Authentic daily sales & demand history] -->|Min-Max Preprocessing| B[Sliding Windows Generator]
         B --> C[PyTorch LSTM Attention Quantile Forecaster]
         C -->|P10, P50, P90 Projections| D[Stockout & Deficit Evaluator]
     end
 
-    subgraph 2. SAP S/4HANA OData Simulator (FastAPI)
+    subgraph "2. SAP S/4HANA OData Simulator (FastAPI)"
         E[OData Services Core] -->|GET MaterialStock| D
         E -->|POST PurchaseOrder| I
     end
 
-    subgraph 3. GenAI State Orchestrator
+    subgraph "3. GenAI State Orchestrator"
         D -->|Low-Stock Alert Trigger| F[Agent Coordinator]
         F -->|Reads Vendor contracts via RAG| G[Sourcing & Contract RAG Agent]
         F -->|Calculates Optimized Reorder| H[Sourcing Planner Agent]
         F -->|Drafts OData Schemas| I[SAP Integrator Agent]
     end
 
-    subgraph 4. Premium Control Room (HTML5/CSS3/JS)
+    subgraph "4. Premium Control Room (HTML5/CSS3/JS)"
         J[Futuristic Dashboard Console] -->|Visualizes Projections| C
         J -->|Streams Log Terminal| F
         J -->|Triggers SAP OData Post| I
