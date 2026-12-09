@@ -116,7 +116,7 @@ def generate_sales_history():
     print(f"Generated data/sales_history.csv with {len(df)} rows.")
 
 # ----------------------------------------------------------------------
-# AUTHENTIC SEC EDGAR CONTRACT EXCERPTS (CUAD DATASET)
+# EXAMPLE SUPPLY CONTRACTS (WRITTEN IN CUAD / SEC EDGAR STYLE)
 # ----------------------------------------------------------------------
 MAT1001_CONTRACT = """
 EXHIBIT 10.42 - MASTER PROCUREMENT & SUPPLY AGREEMENT
