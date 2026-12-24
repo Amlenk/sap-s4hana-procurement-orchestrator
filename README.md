@@ -1,6 +1,6 @@
 # SAP S/4HANA Intelligent Procurement & Demand Orchestrator 🚀📦
 
-A production-grade, Master's-level Enterprise AI pipeline bridging **Deep Temporal Forecasting (PyTorch)**, **Generative AI & Contract NLP (RAG)**, and **SAP ERP Integrations (FastAPI OData v4)**. 
+A prototype pipeline bridging **Deep Temporal Forecasting (PyTorch)**, **Generative AI & Contract NLP (RAG)**, and **SAP ERP Integrations (FastAPI OData v4)**. 
 
 The system automates supply chain auditing: it forecasts daily material demand under high-variance uncertainty, reads CUAD-style supply contracts to extract procurement policies, calculates cost-minimizing bulk-purchase amendments, and drafts transactional Purchase Orders directly in SAP S/4HANA.
 
@@ -39,7 +39,7 @@ graph TD
 
 ### Core Portfolios Components:
 1. **Multi-Horizon Quantile Forecaster (PyTorch)**: Implements an Encoder-Decoder LSTM model with Temporal Dot-Product Attention. Instead of predicting a simple mean (which causes stockouts 50% of the time), it predicts the **10th ($P_{10}$)**, **50th ($P_{50}$)**, and **90th ($P_{90}$)** percentiles. The $P_{90}$ forecast represents the *safety-stock threshold* needed to guarantee 90% service level compliance.
-2. **Contract RAG NLP Auditor (scikit-learn + Regex)**: Implements a local semantic search engine over **example supply contracts written in the style of SEC EDGAR filings** (modelled on the Contract Understanding Atticus Dataset, CUAD). Segments raw documents, builds independent TF-IDF vector spaces, retrieves clauses via Cosine Similarity, and parses unstructured prose into structured variables (surcharges, lead times, bulk pricing tiers).
+2. **Contract RAG NLP Auditor (scikit-learn + Regex)**: Implements a local semantic search engine over **example supply contracts written in the style of SEC EDGAR filings** (modelled on the Contract Understanding Atticus Dataset, CUAD). Segments raw documents, builds independent TF-IDF vector spaces, retrieves clauses via Cosine Similarity, and parses lead times, base prices and delay penalties with rules. There is no LLM in the loop yet, and the discount tiers for the three sample contracts are currently hard-coded.
 3. **Decision Sourcing Planner (Python)**: An optimization engine that audits calculated deficits against RAG contract parameters. It automatically recommends ordering a slightly higher volume if unlocking a **Volume Discount Tier** minimizes overall capital acquisition costs, while enforcing supplier capacity limits.
 4. **SAP S/4HANA OData Simulator (FastAPI)**: Implements mock S/4HANA database tables and standard compliant OData REST entities (`API_INVENTORY_SRV/A_MaterialStock`, `API_PURCHASEORDER_PROCESS_SRV/A_PurchaseOrder`), allowing full transaction posting and automatic stock replenishment without requiring external commercial ERP licenses.
 5. **Futuristic Control Room Dashboard (FastAPI + Vanilla JS)**: A glassmorphic dark-mode single-page control panel featuring live Chart.js uncertainty boundaries, progressive typing terminal logs showing the agents' live thinking monologues, and interactive PO approval panels.
